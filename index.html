@@ -441,8 +441,13 @@
         .secret-progress-bar { height: 14px; background: rgba(0,0,0,0.12); border-radius: 10px; overflow: hidden; }
         .secret-progress-fill {
             width: 99.9%; height: 100%; border-radius: 10px;
-            background: linear-gradient(90deg, #f39c12, #f1c40f, #ffeaa7, #f1c40f);
-            background-size: 200% 100%; animation: textShimmer 2.5s linear infinite;
+            background: linear-gradient(90deg, #f39c12 0%, #f1c40f 35%, #ffeaa7 50%, #f1c40f 65%, #f39c12 100%);
+            background-size: 200% 100%;
+            animation: energyFlowRight 2s linear infinite;
+        }
+        @keyframes energyFlowRight {
+            0% { background-position: 200% 0; }
+            100% { background-position: 0% 0; }
         }
 
         /* 密碼輸入區 */
