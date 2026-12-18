@@ -198,7 +198,7 @@
         .footer-container { margin-top: 30px; }
         .nameplate { height: 110px; max-width: 95%; object-fit: contain; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.2)); }
 
-        /* ================= 8. 雪花飄落特效 (優化硬體加速) ================= */
+        /* ================= 8. 雪花飄落特效 (GPU 硬體加速) ================= */
         #snow-container {
             position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
             pointer-events: none; z-index: 9999; overflow: hidden;
@@ -207,13 +207,13 @@
             position: absolute; top: -10vh; color: #fff; opacity: 0.8;
             text-shadow: 0 0 6px rgba(255,255,255,0.9);
             animation: fall linear infinite;
-            will-change: transform; 
+            will-change: transform, opacity; 
         }
         @keyframes fall {
-            0% { transform: translateY(-10vh) translateX(0) rotate(0deg); opacity: 0; }
-            10% { opacity: 1; }
-            90% { opacity: 1; }
-            100% { transform: translateY(110vh) translateX(30px) rotate(360deg); opacity: 0; }
+            0% { transform: translate3d(0, -10vh, 0) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.9; }
+            90% { opacity: 0.9; }
+            100% { transform: translate3d(30px, 110vh, 0) rotate(360deg); opacity: 0; }
         }
 
         /* ================= 10. 原生報名表單專屬樣式 ================= */
@@ -372,6 +372,20 @@
                 <div class="history-grid">
 
                     <div class="history-card">
+                        <span class="history-date">2026.12.17</span>
+                        <h4 class="history-title">【Cloudy 首位200等！恭喜Ralgris浪哥！】</h4>
+                        <div class="photo-count">📸 共 6 張照片 (滑動/放大)</div>
+                        <div class="gallery-container">
+                            <div class="photo-wrapper"><img src="浪哥200等獨照(新名牌).png" loading="lazy" data-index="0" data-group="g6" class="lightbox-trigger" onerror="this.onerror=null;this.src='https://placehold.co/400x250/ecf0f1/7f8c8d?text=圖片載入中'"><div class="photo-caption">恭喜浪哥 200 等！戴上全新專屬神射手名牌帥氣獨照～</div></div>
+                            <div class="photo-wrapper"><img src="浪哥200等大合照-1.jpg" loading="lazy" data-index="1" data-group="g6" class="lightbox-trigger" onerror="this.onerror=null;this.src='https://placehold.co/400x250/ecf0f1/7f8c8d?text=圖片載入中'"><div class="photo-caption">Cloudy 夥伴齊聚見證首位 200 等誕生大合照！</div></div>
+                            <div class="photo-wrapper"><img src="浪哥200等大合照-2.jpg" loading="lazy" data-index="2" data-group="g6" class="lightbox-trigger" onerror="this.onerror=null;this.src='https://placehold.co/400x250/ecf0f1/7f8c8d?text=圖片載入中'"><div class="photo-caption">滿滿祝福！大家一起替浪哥慶祝登頂～</div></div>
+                            <div class="photo-wrapper"><img src="英雄回響技能Get.jpg" loading="lazy" data-index="3" data-group="g6" class="lightbox-trigger" onerror="this.onerror=null;this.src='https://placehold.co/400x250/ecf0f1/7f8c8d?text=圖片載入中'"><div class="photo-caption">傳說技能「英雄回響」順利 Get！</div></div>
+                            <div class="photo-wrapper"><img src="赤紅鼻子騎寵Get.jpg" loading="lazy" data-index="4" data-group="g6" class="lightbox-trigger" onerror="this.onerror=null;this.src='https://placehold.co/400x250/ecf0f1/7f8c8d?text=圖片載入中'"><div class="photo-caption">200 等限定「赤紅鼻子」騎寵入手！</div></div>
+                            <div class="photo-wrapper"><img src="聖誕節企鵝椅子排排坐小插曲.jpg" loading="lazy" data-index="5" data-group="g6" class="lightbox-trigger" onerror="this.onerror=null;this.src='https://placehold.co/400x250/ecf0f1/7f8c8d?text=圖片載入中'"><div class="photo-caption">慶祝小插曲：聖誕節企鵝椅子排排坐超可愛！</div></div>
+                        </div>
+                    </div>
+
+                    <div class="history-card">
                         <span class="history-date">2026.09.07</span>
                         <h4 class="history-title">【Cloudy 肝帝爭霸戰：沒有最卷，只有更卷！】</h4>
                         <div class="photo-count">📸 共 2 張照片 (滑動/放大)</div>
@@ -480,7 +494,7 @@
                                     </select>
                                 </label>
                                 
-                                <label>等級 <input type="number" name="entry.1536869258" required placeholder="例: 187"></label>
+                                <label>等級 <input type="number" name="entry.1536869258" required min="1" max="200" placeholder="例: 187"></label>
                             </div>
 
                             <div class="form-section-title">🎯 王團志願 (請選擇)</div>
@@ -617,8 +631,8 @@
             <div id="calcTab" class="tab-content">
                 <div class="controls glass-panel">
                     <div class="controls-row" style="border-bottom: 1px dashed rgba(0,0,0,0.2); padding-bottom: 15px;">
-                        <label>💰 基準： <input type="number" id="twdCost" value="1830" oninput="calculate()"> 台幣 = <input type="number" id="wcAmount" value="13200" oninput="calculate()"> WC</label>
-                        <label>📈 1 億楓幣 = <input type="number" id="twdRate" value="650" oninput="calculate()"> 台幣</label>
+                        <label>💰 基準： <input type="number" id="twdCost" value="1830" min="1" oninput="calculate()"> 台幣 = <input type="number" id="wcAmount" value="13200" min="1" oninput="calculate()"> WC</label>
+                        <label>📈 1 億楓幣 = <input type="number" id="twdRate" value="650" min="1" oninput="calculate()"> 台幣</label>
                     </div>
                     <div class="controls-row">
                         <label><input type="checkbox" id="vipCheck" style="width:18px; height:18px; cursor: pointer;" onchange="calculate()"> 👑 擁有拍賣場VIP (手續費 3%)</label>
@@ -722,14 +736,12 @@
                     target.setDate(twDate.getDate() + daysUntilSunday);
                     target.setHours(23, 59, 59, 999);
                     
-                    const diff = target - twDate;
-                    if (diff > 0) {
-                        const d = Math.floor(diff / 86400000);
-                        const h = String(Math.floor((diff / 3600000) % 24)).padStart(2, '0');
-                        const m = String(Math.floor((diff / 60000) % 60)).padStart(2, '0');
-                        const s = String(Math.floor((diff / 1000) % 60)).padStart(2, '0');
-                        els.timerText.textContent = `${d} 天 ${h} 小時 ${m} 分 ${s} 秒`;
-                    }
+                    const diff = Math.max(0, target - twDate);
+                    const d = Math.floor(diff / 86400000);
+                    const h = String(Math.floor((diff / 3600000) % 24)).padStart(2, '0');
+                    const m = String(Math.floor((diff / 60000) % 60)).padStart(2, '0');
+                    const s = String(Math.floor((diff / 1000) % 60)).padStart(2, '0');
+                    els.timerText.textContent = `${d} 天 ${h} 小時 ${m} 分 ${s} 秒`;
                 } else {
                     if (els.formContainer.style.display !== "none") {
                         els.formContainer.style.display = "none";
@@ -763,9 +775,12 @@
 
         // ================= 3. 點商計算機 =================
         function calculate() {
-            const cost = parseFloat(document.getElementById('twdCost').value) || 1830;
-            const wc = parseFloat(document.getElementById('wcAmount').value) || 13200;
-            const rate = parseFloat(document.getElementById('twdRate').value) || 1;
+            const rawCost = parseFloat(document.getElementById('twdCost').value);
+            const rawWc = parseFloat(document.getElementById('wcAmount').value);
+            const rawRate = parseFloat(document.getElementById('twdRate').value);
+            const cost = rawCost > 0 ? rawCost : 1830;
+            const wc = rawWc > 0 ? rawWc : 13200;
+            const rate = rawRate > 0 ? rawRate : 650;
             const tax = document.getElementById('vipCheck').checked ? 0.03 : 0.05;
             const wcTWD = cost / wc;
             
@@ -777,20 +792,29 @@
                 const profit = (item.ah * (1 - tax)) - thMeso;
                 html += `<tr>
                     <td>${item.name}</td><td>${item.wc.toFixed(1)}</td><td>${thMeso.toFixed(1)}</td>
-                    <td><input type="number" value="${item.ah}" style="width:75px;" onchange="updateAH(${i}, this.value)"></td>
+                    <td><input type="number" value="${item.ah}" min="0" style="width:75px;" onchange="updateAH(${i}, this.value)"></td>
                     <td>${item.ah < thMeso ? '<span class="buy-ah">✅ 用楓幣拉拍賣</span>' : '<span class="buy-wc">💎 直接扣 WC 買</span>'}</td>
                     <td>${profit > 0 ? `<span class="profit-good">賺 ${profit.toFixed(1)} 萬</span>` : `<span class="profit-bad">虧 ${Math.abs(profit).toFixed(1)} 萬</span>`}</td>
                 </tr>`;
             });
             document.getElementById('tableBody').innerHTML = html;
         }
-        function updateAH(i, val) { CONFIG.calcItems[i].ah = parseFloat(val) || 0; calculate(); }
+        function updateAH(i, val) {
+            const parsed = parseFloat(val);
+            CONFIG.calcItems[i].ah = parsed >= 0 ? parsed : 0;
+            calculate();
+        }
 
-        // ================= 4. 燈箱相簿 (預載 + 防連點殘影優化版) =================
+        // ================= 4. 燈箱相簿 (預載 + 防連點與破圖保護) =================
         function initLightbox() {
             const box = document.getElementById("lightbox"), imgEl = document.getElementById("lightbox-img");
             const cap = document.getElementById("lightbox-caption"), prev = document.getElementById("lightbox-prev"), next = document.getElementById("lightbox-next");
             let group = [], idx = 0, fadeTimer = null;
+
+            function closeBox() {
+                clearTimeout(fadeTimer);
+                box.classList.remove("active");
+            }
 
             document.querySelectorAll(".lightbox-trigger").forEach(img => {
                 img.addEventListener("click", e => {
@@ -802,8 +826,12 @@
             });
 
             function updateBox() {
-                const targetSrc = group[idx].src;
-                cap.textContent = group[idx].nextElementSibling ? group[idx].nextElementSibling.textContent : "";
+                const targetEl = group[idx];
+                const targetSrc = targetEl.src;
+                const captionText = targetEl.nextElementSibling ? targetEl.nextElementSibling.textContent : "";
+
+                cap.textContent = captionText;
+                imgEl.alt = captionText || "放大照片";
                 const showNav = group.length > 1 ? "flex" : "none";
                 prev.style.display = showNav; next.style.display = showNav;
 
@@ -814,6 +842,7 @@
                     imgEl.style.opacity = 0;
                     fadeTimer = setTimeout(() => {
                         imgEl.onload = () => { imgEl.style.opacity = 1; };
+                        imgEl.onerror = () => { imgEl.style.opacity = 1; };
                         imgEl.src = targetSrc;
                         if (imgEl.complete) imgEl.style.opacity = 1;
                     }, 150);
@@ -833,13 +862,13 @@
 
             next.onclick = (e) => move(1, e);
             prev.onclick = (e) => move(-1, e);
-            document.getElementById("lightbox-close").onclick = () => box.classList.remove("active");
-            box.onclick = (e) => { if (![imgEl, prev, next].includes(e.target)) box.classList.remove("active"); };
+            document.getElementById("lightbox-close").onclick = closeBox;
+            box.onclick = (e) => { if (![imgEl, prev, next].includes(e.target)) closeBox(); };
             document.addEventListener("keydown", e => {
                 if (box.classList.contains("active")) {
                     if (e.key === "ArrowRight") move(1);
                     if (e.key === "ArrowLeft") move(-1);
-                    if (e.key === "Escape") box.classList.remove("active");
+                    if (e.key === "Escape") closeBox();
                 }
             });
         }
@@ -852,6 +881,16 @@
             
             let shuffledIndices = [];
             let currentIndex = 0;
+            let pendingUnlock = false;
+
+            const cleanupRetry = () => {
+                pendingUnlock = false;
+                document.removeEventListener("click", retryPlay);
+                document.removeEventListener("touchend", retryPlay);
+            };
+            const retryPlay = () => {
+                audio.play().then(cleanupRetry).catch(() => {});
+            };
 
             function shufflePlaylist() {
                 shuffledIndices = CONFIG.playlist.map((_, i) => i);
@@ -870,11 +909,12 @@
                 audio.src = encodeURIComponent(songFile);
                 
                 if (shouldPlay) {
-                    audio.play().catch(() => {
-                        console.log("自動播放被阻擋，等待使用者互動。");
-                        const forcePlay = () => audio.play().catch(() => {});
-                        document.addEventListener("click", forcePlay, { once: true });
-                        document.addEventListener("touchstart", forcePlay, { once: true });
+                    audio.play().then(cleanupRetry).catch(() => {
+                        if (!pendingUnlock) {
+                            pendingUnlock = true;
+                            document.addEventListener("click", retryPlay);
+                            document.addEventListener("touchend", retryPlay, { passive: true });
+                        }
                     });
                 }
             }
@@ -902,8 +942,9 @@
                 flake.innerText = symbols[Math.floor(Math.random() * symbols.length)];
                 flake.style.left = `${Math.random() * 100}vw`;
                 flake.style.fontSize = `${Math.random() * 12 + 10}px`;
-                flake.style.animationDuration = `${Math.random() * 6 + 6}s`;
-                flake.style.animationDelay = `${Math.random() * 5}s`;
+                const duration = Math.random() * 6 + 6;
+                flake.style.animationDuration = `${duration}s`;
+                flake.style.animationDelay = `-${Math.random() * duration}s`;
                 fragment.appendChild(flake);
             }
             snowContainer.appendChild(fragment);
